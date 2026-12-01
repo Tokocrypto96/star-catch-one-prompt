@@ -1,0 +1,9 @@
+video-frames/
+clip-*.mp4
+clip-*-list.txt
+card-16x9.webm
+JetBrainsMono-Bold.ttf
+record-game.mjs
+make-scenes.py
+build-video.sh
+output/
