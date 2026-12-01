@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Star Catcher — Tangkap Bintang!</title>
+<title>Star Catcher: Catch the Stars!</title>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html, body { height: 100%; overflow: hidden; background: #0b0620; }
@@ -51,16 +51,16 @@
 <div id="wrap">
   <canvas id="game" width="960" height="540"></canvas>
   <div id="hud">
-    <div class="pill">⭐ Skor <b id="score">0</b></div>
-    <div class="pill">⏱ <b id="time">60</b> dtk</div>
+    <div class="pill">⭐ Score <b id="score">0</b></div>
+    <div class="pill">⏱ <b id="time">60</b> s</div>
     <div class="pill">❤️ <b id="lives">3</b> &nbsp;·&nbsp; Lv <b id="level">1</b></div>
   </div>
   <div id="overlay">
     <h1>⭐ STAR CATCHER ⭐</h1>
-    <p>Tangkap bintang jatuh dengan keranjangmu!<br>Bintang emas <b>+10</b> · bintang pink <b>+25</b> · hindari meteor merah, kena 1x nyawa berkurang!</p>
-    <button class="cta" id="startBtn">▶ &nbsp;MULAI MAIN</button>
-    <div class="hint keys">Gerakkan dengan <span>🖱 mouse</span> / <span>←</span> <span>→</span> / <span>sentuh layar</span> — 60 detik, seberapa banyak bintang bisa kamu tangkap?</div>
-    <div class="hint">Dibuat dari SATU prompt oleh AI agent · make.fun</div>
+    <p>Catch falling stars with your basket!<br>Gold stars <b>+10</b> · pink stars <b>+25</b> · avoid red meteors. One hit costs a life!</p>
+    <button class="cta" id="startBtn">▶ &nbsp;PLAY NOW</button>
+    <div class="hint keys">Move with <span>🖱 mouse</span> / <span>←</span> <span>→</span> / <span>touch screen</span>. 60 seconds. How many stars can you catch?</div>
+    <div class="hint">Built from ONE prompt by an AI agent · make.fun</div>
   </div>
 </div>
 <script>
@@ -99,11 +99,11 @@ function gameOver(win) {
   state.running = false; state.over = true;
   const ov = $("overlay");
   ov.innerHTML =
-    "<h1>" + (win ? "🎉 WAKTU HABIS!" : "💥 GAME OVER") + "</h1>" +
-    "<p style='font-size:clamp(20px,3.4vw,30px)'>Skor akhir kamu: <b style='color:#ffd94a'>" + state.score + "</b><br>" +
-    "Level " + state.level + " · kombo terbaik x" + state.best + "</p>" +
-    "<button class='cta' onclick='location.reload()'>↻ &nbsp;MAIN LAGI</button>" +
-    "<div class='hint'>Star Catcher — dibuat dari satu prompt oleh AI agent · make.fun</div>";
+    "<h1>" + (win ? "🎉 TIME'S UP!" : "💥 GAME OVER") + "</h1>" +
+    "<p style='font-size:clamp(20px,3.4vw,30px)'>Your final score: <b style='color:#ffd94a'>" + state.score + "</b><br>" +
+    "Level " + state.level + " · best combo x" + state.best + "</p>" +
+    "<button class='cta' onclick='location.reload()'>↻ &nbsp;PLAY AGAIN</button>" +
+    "<div class='hint'>Star Catcher. Built from one prompt by an AI agent · make.fun</div>";
   ov.classList.remove("hidden");
 }
 function spawn() {
@@ -112,7 +112,7 @@ function spawn() {
   const lvl = state.level;
   state.items.push({
     kind, x: 40 + Math.random() * (W - 80), y: -30,
-    vy: (1.6 + Math.random() * 1.4 + lvl * 0.35) * (kind === "meteor" ? 1.35 : 1),
+    vy: (2.4 + Math.random() * 1.6 + lvl * 0.4) * (kind === "meteor" ? 1.35 : 1),
     vx: (Math.random() - 0.5) * 0.9, rot: Math.random() * Math.PI * 2,
     vr: (Math.random() - 0.5) * 0.06, size: kind === "pink" ? 20 : kind === "meteor" ? 24 : 18
   });
@@ -183,7 +183,7 @@ function loop(now) {
   // items
   for (let i = state.items.length - 1; i >= 0; i--) {
     const it = state.items[i];
-    it.y += it.vy * 60 * dt * 0.28 + 2.2; it.x += it.vx; it.rot += it.vr;
+    it.y += it.vy * 60 * dt * 0.5; it.x += it.vx; it.rot += it.vr;
     const caught = it.y > H - 84 && it.y < H - 30 && Math.abs(it.x - state.px) < 58;
     if (caught) {
       if (it.kind === "meteor") {
